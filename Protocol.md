@@ -1,0 +1,103 @@
+This is an attempt to reverse engineer the protocol that is used by the Jablotron 6x alarm to communicate over the JA-80T serial cable with the ComLink software.
+
+# Serial connection details
+
+| baud rate     | 9600 |
+|---------------|------| 
+| data bits     |    8 |
+| stop bits     |    1 |
+| parity        | None |
+| flow control  | None |
+
+
+# Common format for all packets
+
+| offset | size     | description                     |        
+|--------|----------|---------------------------------|
+| 00     | 1 byte   | [Record type](Record+Types)     |
+| ..     | variable | payload                         |
+| -2     | 1 byte   | some kind of checksum           |
+| -1     | 1 byte   | 0xFF - indicates end of message |
+
+
+# Record Types
+
+List of known record types
+
+
+| Record type            |   description                           |
+|------------------------|-----------------------------------------|
+| 80 - 8f                | key pressed                             |
+| a0 - af                | Audio/Beeps                             |
+| b0 - bf                | some mode indication or something       |
+| [e0](e0)               | General status (send periodically)      |
+| e3                     | Service event                           |
+| e4                     | User event                              |
+| e5                     | Alarm settings/time ???                 |
+| e6                     | Alarm settings (individual checkboxes)  |
+| e7                     | Some other event (send periodically)    |
+| e8                     | Some different event                    |
+| e9                     | Sensor seen motion in service mode      |
+| ec                     | Settings from GSM communicator          |
+
+# e0
+
+Record type e0 is general status, it is send periodically every second or so by the alarm.
+
+| offset | size     | description                     |        
+|--------|----------|---------------------------------|
+| 00     | 1 byte   | e0 - general status             |
+| 01     | 1 byte   | mode                            |
+| 02     | 1 byte   | binary status of leds ???       |
+| 03     | 1 byte   | content of display ???          |
+| 04     | 1 byte   | strength of GSM signal ???      |
+| 05     | 1 byte   | always zero in my case          |
+| 06     | 1 byte   | checksum                        |
+| 07     | 1 byte   | 0xFF - indicates end of message |
+
+Mode:
+
+| Value | Mode         |
+|-------|--------------|
+| 0x00  | service mode |
+| 0x20  | user mode    |
+| 0x40  | disarmed     |
+| 0x70  | armed B ?    |
+
+Led status:
+
+| Value | Activates LED   |
+|-------|-----------------|
+| 0x01  | Power LED       |
+| 0x02  | Alarm LED       |
+
+Display:
+
+| Value | Content of display      |
+|-------|-------------------------|
+| 0x01  | Number 1                |
+| 0x02  | Number 2                |
+| 0x59  | Empty display           |
+| 0x5b  | symbol "-"              |
+| 0x5f  | two vertical bars       |
+
+Examples of e0 messages:
+
+| message                 | description                                                      |
+|-------------------------|------------------------------------------------------------------|
+| e0 40 01 59 75 00 3d ff | in normal mode nothing on display                                |
+| e0 40 01 5b 75 00 06 ff | after pressin F on keypad                                        |
+| e0 40 01 5b 75 00 06 ff | after pressing 5 on keypad, display shows symbol '-'             |
+| e0 20 01 09 75 00 38 ff | user mode                                                        |
+| e0 20 01 17 75 00 07 ff | user mode                                                        |
+| e0 20 03 02 75 00 34 ff | user mode, sensor 1 seen motion                                  |
+| e0 20 03 01 75 00 43 ff | user mode, sensor 2 seen motion                                  |
+| e0 00 01 1a 75 00 57 ff | service mode                                                     |
+| e0 00 03 02 75 00 11 ff | service mode, sensor 2 seen motion                               |
+| e0 00 01 1a 7f 00 15 ff | service mode, happens sometimes                                  |
+| e0 73 21 5f 76 00 53 ff | arming B mode (display shows 2 vertical bars)                    |
+| e0 73 21 5f 75 00 2d ff | arming B mode                                                    |
+| e0 73 21 5f 72 00 58 ff | arming B mode                                                    |
+| e0 73 21 5f 75 00 2d ff | arming B mode                                                    |
+
+TBD
