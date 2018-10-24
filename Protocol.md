@@ -214,24 +214,25 @@ It often happens that the same event is send as [e3](#e3) and as well as [e7](#e
 | 03     | 1 byte   | hour (BCD encoded)              |
 | 04     | 1 byte   | minute (BCD encoded)            |
 | 05     | 1 byte   | [Event type](#event-type)       |
-| 06     | 1 byte   | [Event data](#event-type)       |
+| 06     | 1 byte   | [Event source](#event-type)     |
 | 07     | 1 byte   | checksum                        |
 | 08     | 1 byte   | 0xFF - indicates end of message |
 
 #### Event type:
 
-Examples of event types / event data
+Examples of event types / event source
 
-| Event type | Event data |  Message                                           |
-|------------|------------|----------------------------------------------------|
-| 0x08       | 0x00       | ?? right after arming                              |
-| 0x09       | 0x00       | Switchboard, control panel, system armed           |
-| 0x41       | 0x1c       | Serial port, service mode started                  |
-| 0x42       | 0x1c       | Serial port, service mode ended                    |
-| 0x44       | 0x1b       | Phone line, message send to number 1               |
-| 0x46       | 0x1b       | Phone line, message send to number 2               |
-| 0x48       | 0x1b       | Phone line, message send to number 3               |
-| 0x50       | 0x00       | Switchboard, control panel, all tamper sensors OK  |
+| Event type | Event source |  Message                                           |
+|------------|--------------|----------------------------------------------------|
+| 0x05       | 0x1c         | Digital bus, tamper alarm                          |
+| 0x08       | 0x00         | ?? right after arming                              |
+| 0x09       | 0x00         | Switchboard, control panel, system armed           |
+| 0x41       | 0x1c         | Serial port, service mode started                  |
+| 0x42       | 0x1c         | Serial port, service mode ended                    |
+| 0x44       | 0x1b         | Phone line, message send to number 1               |
+| 0x46       | 0x1b         | Phone line, message send to number 2               |
+| 0x48       | 0x1b         | Phone line, message send to number 3               |
+| 0x50       | 0x00         | Switchboard, control panel, all tamper sensors OK  |
 
 
 
