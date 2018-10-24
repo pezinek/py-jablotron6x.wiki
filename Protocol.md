@@ -101,7 +101,8 @@ there are following types of audio beeps spotted so far:
 
 b0 - bf seems to be internal commands that various periferials
 use to request data from other periferials. You may send these 
-codes without the trailing 0xff to dispatch the request yourself.
+codes without the trailing 0xff to dispatch the request yourself
+and the command will be echoed back (with trailing 0xff)
 
 
 | offset | size     | description                     |        
