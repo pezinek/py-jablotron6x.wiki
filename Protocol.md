@@ -290,7 +290,18 @@ e7 event could be requested by [ba](#b0).
 
 # e8
 
-TBD
+some simple timeless status event.
+
+Examples:
+
+```
+e8 0c 64 ff
+e8 0b 53 ff - when switched to user mode
+e8 0d 22 ff - when setting time
+e8 0e 4b ff - when disarming section B
+e8 0e 4b ff - when armed + delay
+e8 0e 4b ff - when switched to service mode
+```
 
 # e9
 
