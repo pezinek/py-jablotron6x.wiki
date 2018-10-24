@@ -76,11 +76,34 @@ by beeps but do not do anything.
 
 # a0
 
+record types a0 - aa are likely requests for peripherials to emit various kinds of beeps.
+
+| offset | size     | description                     |        
+|--------|----------|---------------------------------|
+| 00     | 1 byte   | [Beep type](#beep)       |
+| 01     | 1 byte   | 0xFF - indicates end of message |
+
+#### Beep
+
+there are following types of audio beeps spotted so far:
+
+| Code | Description                                         |
+|------|-----------------------------------------------------|
+| 0xa0 | single short beep - (e.g. when key gets pressed)    |
+| 0xa1 | single long beep - (e.g. when entering service mode)|
+| 0xa2 | two long beeps - (e.g. when disarmed)               |
+| 0xa4 | 4 short beeps (e.g. when N gets pressed)            |
+| 0xa8 | infinite beeping (e.g. after being armed)           |
+| 0xaa | seen when arming/disarming                          |
+
+
 # b0
 
 # e0
 
 Record type e0 is general status, it is send periodically every second or so by the alarm.
+When the arming is delayed the e0 events get replaced by e1 events and when the delay is about
+to expire with e2 events. Once fully armed they go back to e0.
 
 | offset | size     | description                     |        
 |--------|----------|---------------------------------|
@@ -137,6 +160,11 @@ Examples of e0 messages:
 | e0 73 21 5f 75 00 2d ff | arming B mode                                                    |
 | e0 73 21 5f 72 00 58 ff | arming B mode                                                    |
 | e0 73 21 5f 75 00 2d ff | arming B mode                                                    |
+| e0 41 11 59 75 00 76 ff | fully armed A + B                                                |
+| e1 51 21 59 75 00 37 ff | delayed leave                                                    |
+| e2 51 21 59 75 00 26 ff | delay is about to expire                                         |
+
+
 
 # e3
 
@@ -161,6 +189,7 @@ Examples of event types / event data
 
 | Event type | Event data |  Message                                           |
 |------------|------------|----------------------------------------------------|
+| 0x08       | 0x00       | ?? right after arming                              |
 | 0x09       | 0x00       | Switchboard, control panel, system armed           |
 | 0x41       | 0x1c       | Serial port, service mode started                  |
 | 0x42       | 0x1c       | Serial port, service mode ended                    |
