@@ -125,7 +125,7 @@ commands seen so far:
 | 0xb7  | ??? - seen when switching to service mode (does nothing when send)                         |
 | 0xb8  | ??? - seen when switching to user mode (does nothing when send)                            |
 | 0xb9  | responds with [e8 10](#e8)                                                                 |
-| 0xba  | responds with [e7](#e7) event [48 1b](#event-type)                                         |
+| 0xba  | responds with [e7](#e7) event [48 1b](#event-type) (last message in the log ?)             |
 | 0xbb  | responds with e3 and e7 .. [53 1b](#event-type)                                            |
 | 0xbc  | responds with e3 and e7 .. [54 1b](#event-type)                                            |
 | 0xbd  | ??? - (does nothing when send)                                                             |
