@@ -30,7 +30,7 @@ List of known record types
 | [80](#80) - 8f         | key pressed                             |
 | [a0](#a0) - af         | Audio/Beeps                             |
 | [b0](#b0) - bf         | some mode indication or something       |
-| [e0](#e0)              | General status (send periodically)      |
+| [e0](#e0) - e2         | General status (send periodically)      |
 | [e3](#e3)              | Service event                           |
 | [e4](#e4)              | User event                              |
 | [e5](#e5)              | Alarm settings/time ???                 |
@@ -98,6 +98,25 @@ there are following types of audio beeps spotted so far:
 
 
 # b0
+
+Not really sure what this is, probably some mode indication or something like that
+
+| offset | size     | description                     |        
+|--------|----------|---------------------------------|
+| 00     | 1 byte   | [Mode](#mode) ?                 |
+| 01     | 1 byte   | 0xFF - indicates end of message |
+
+#### Mode
+
+b-modes seen so far:
+
+| Mode  |   Description                                |
+|-------|----------------------------------------------|
+| 0xb4  | ??? - seen at many ocasions (disarmed ?)     |
+| 0xb7  | ??? - seen when switching to service mode    |
+| 0xb8  | ??? - seen when switching to user mode       |
+| 0xba  | ??? - send before periodic event e7          |
+
 
 # e0
 
