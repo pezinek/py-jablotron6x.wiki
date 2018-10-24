@@ -228,12 +228,19 @@ Examples of event types / event source
 | 0x08       | system armed                                       |
 | 0x09       | system disarmed                                    |
 | 0x0e       | Exited programming mode ?                          |
+| 0x16       | ???                                                |
+| 0x1a       | ???                                                |
 | 0x41       | service mode started                               |
 | 0x42       | service mode ended                                 |
 | 0x44       | message send to number 1                           |
 | 0x46       | message send to number 2                           |
 | 0x48       | message send to number 3                           |
+| 0x4d       | ???                                                |
+| 0x4e       | ???                                                |
 | 0x50       | all tamper sensors OK                              |
+| 0x53       | ???                                                |
+| 0x54       | ???                                                |
+
 
 #### Event source:
 
@@ -249,19 +256,37 @@ Examples of event types / event source
 
 # e4
 
-TBD
+User event stored in memmory. 
+Same format as [e3](#e3). 
+List of all user events stored in system could be requested by [b5](#b0)
 
 # e5
 
-TBD
+Unknown event. Example: ```e5 04 11 17 07 71 ff``` (received on 12.10.2018 0:12)
 
 # e6
 
-TBD
+Configuration of the switchboard.
+
+Example: 
+```
+e6 03 01 01 4d ff  - 1 chkbx
+e6 03 02 01 33 ff  - 2 chkbx
+e6 03 03 01 19 ff  - etc
+e6 03 04 00 2a ff
+e6 03 05 01 46 ff
+....
+e6 03 09 00 1d ff
+e6 02 05 00 4c ff
+e6 02 06 00 32 ff
+e6 02 07 00 18 ff
+e6 02 08 01 3d ff
+```
 
 # e7
 
-TBD
+Some other timestamped event often exactly repeats the content of previous [e3](#e3) event.
+e7 event could be requested by [ba](#b0).
 
 # e8
 
