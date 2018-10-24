@@ -28,17 +28,23 @@ List of known record types
 | Record type            |   description                           |
 |------------------------|-----------------------------------------|
 | 80 - 8f                | key pressed                             |
-| a0 - af                | Audio/Beeps                             |
-| b0 - bf                | some mode indication or something       |
+| [a0](a0) - af          | Audio/Beeps                             |
+| [b0](b0) - bf                | some mode indication or something       |
 | [e0](e0)               | General status (send periodically)      |
-| e3                     | Service event                           |
-| e4                     | User event                              |
-| e5                     | Alarm settings/time ???                 |
-| e6                     | Alarm settings (individual checkboxes)  |
-| e7                     | Some other event (send periodically)    |
-| e8                     | Some different event                    |
-| e9                     | Sensor seen motion in service mode      |
-| ec                     | Settings from GSM communicator          |
+| [e3](e3)               | Service event                           |
+| [e4](e4)               | User event                              |
+| [e5](e5)               | Alarm settings/time ???                 |
+| [e6](e6)               | Alarm settings (individual checkboxes)  |
+| [e7](e7)               | Some other event (send periodically)    |
+| [e8](e8)               | Some different event                    |
+| [e9](e9)               | Sensor seen motion in service mode      |
+| [ec](ec)               | Settings from GSM communicator          |
+
+# 80
+
+# a0
+
+# b0
 
 # e0
 
@@ -99,5 +105,55 @@ Examples of e0 messages:
 | e0 73 21 5f 75 00 2d ff | arming B mode                                                    |
 | e0 73 21 5f 72 00 58 ff | arming B mode                                                    |
 | e0 73 21 5f 75 00 2d ff | arming B mode                                                    |
+
+# e3
+
+Record type e3 is probably some time stamped service event from the alarm.
+It often happens that the same event is send as [e3](e3) and as well as [e7](e7) right away.
+
+| offset | size     | description                     |        
+|--------|----------|---------------------------------|
+| 00     | 1 byte   | e3 - service event              |
+| 01     | 1 byte   | day                             |
+| 02     | 1 byte   | month                           |
+| 03     | 1 byte   | hour                            |
+| 04     | 1 byte   | minute                          |
+| 05     | 1 byte   | [Event type](Event-type)        |
+| 06     | 1 byte   | [Event data](Event-type)        |
+| 07     | 1 byte   | checksum                        |
+| 08     | 1 byte   | 0xFF - indicates end of message |
+
+#### Event type:
+
+Examples of event types / event data
+
+| Event type | Event data |  Message                                           |
+|------------|------------|----------------------------------------------------|
+| 09         | 00         | Switchboard, controll panel, system armed          |
+| 41         | 1c         | Serial port, service mode started                  |
+| 42         | 1c         | Serial port, service mode ended                    |
+| 44         | 1b         | Phone line, message send to number 1               |
+| 46         | 1b         | Phone line, message send to number 2               |
+| 48         | 1b         | Phone line, message send to number 3               |
+| 50         | 00         | Switchboard, controll panel, all tamper sensors OK |
+
+
+
+
+
+# e4
+
+# e5
+
+# e6
+
+# e7
+
+# e8
+
+# e9
+
+# ec
+
 
 TBD
