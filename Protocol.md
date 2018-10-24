@@ -14,7 +14,7 @@ This is an attempt to reverse engineer the protocol that is used by the Jablotro
 
 | offset | size     | description                     |        
 |--------|----------|---------------------------------|
-| 00     | 1 byte   | [Record type](#record+types)    |
+| 00     | 1 byte   | [Record type](#record-types)    |
 | ..     | variable | payload                         |
 | -2     | 1 byte   | some kind of checksum           |
 | -1     | 1 byte   | 0xFF - indicates end of message |
