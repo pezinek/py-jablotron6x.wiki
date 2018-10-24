@@ -14,7 +14,7 @@ This is an attempt to reverse engineer the protocol that is used by the Jablotro
 
 | offset | size     | description                     |        
 |--------|----------|---------------------------------|
-| 00     | 1 byte   | [Record type](Record+Types)     |
+| 00     | 1 byte   | [Record type](#Record+Types)     |
 | ..     | variable | payload                         |
 | -2     | 1 byte   | some kind of checksum           |
 | -1     | 1 byte   | 0xFF - indicates end of message |
@@ -28,17 +28,17 @@ List of known record types
 | Record type            |   description                           |
 |------------------------|-----------------------------------------|
 | 80 - 8f                | key pressed                             |
-| [a0](a0) - af          | Audio/Beeps                             |
-| [b0](b0) - bf                | some mode indication or something       |
-| [e0](e0)               | General status (send periodically)      |
-| [e3](e3)               | Service event                           |
-| [e4](e4)               | User event                              |
-| [e5](e5)               | Alarm settings/time ???                 |
-| [e6](e6)               | Alarm settings (individual checkboxes)  |
-| [e7](e7)               | Some other event (send periodically)    |
-| [e8](e8)               | Some different event                    |
-| [e9](e9)               | Sensor seen motion in service mode      |
-| [ec](ec)               | Settings from GSM communicator          |
+| [a0](#a0) - af         | Audio/Beeps                             |
+| [b0](#b0) - bf         | some mode indication or something       |
+| [e0](#e0)              | General status (send periodically)      |
+| [e3](#e3)              | Service event                           |
+| [e4](#e4)              | User event                              |
+| [e5](#e5)              | Alarm settings/time ???                 |
+| [e6](#e6)              | Alarm settings (individual checkboxes)  |
+| [e7](#e7)              | Some other event (send periodically)    |
+| [e8](#e8)              | Some different event                    |
+| [e9](#e9)              | Sensor seen motion in service mode      |
+| [ec](#ec)              | Settings from GSM communicator          |
 
 # 80
 
@@ -109,7 +109,7 @@ Examples of e0 messages:
 # e3
 
 Record type e3 is probably some time stamped service event from the alarm.
-It often happens that the same event is send as [e3](e3) and as well as [e7](e7) right away.
+It often happens that the same event is send as [e3](#e3) and as well as [e7](#e7) right away.
 
 | offset | size     | description                     |        
 |--------|----------|---------------------------------|
@@ -118,8 +118,8 @@ It often happens that the same event is send as [e3](e3) and as well as [e7](e7)
 | 02     | 1 byte   | month                           |
 | 03     | 1 byte   | hour                            |
 | 04     | 1 byte   | minute                          |
-| 05     | 1 byte   | [Event type](Event-type)        |
-| 06     | 1 byte   | [Event data](Event-type)        |
+| 05     | 1 byte   | [Event type](#Event-type)       |
+| 06     | 1 byte   | [Event data](#Event-type)       |
 | 07     | 1 byte   | checksum                        |
 | 08     | 1 byte   | 0xFF - indicates end of message |
 
