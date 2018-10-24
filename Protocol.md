@@ -27,7 +27,7 @@ List of known record types
 
 | Record type            |   description                           |
 |------------------------|-----------------------------------------|
-| 80 - 8f                | key pressed                             |
+| [80](#80) - 8f         | key pressed                             |
 | [a0](#a0) - af         | Audio/Beeps                             |
 | [b0](#b0) - bf         | some mode indication or something       |
 | [e0](#e0)              | General status (send periodically)      |
@@ -118,8 +118,8 @@ It often happens that the same event is send as [e3](#e3) and as well as [e7](#e
 | 02     | 1 byte   | month                           |
 | 03     | 1 byte   | hour                            |
 | 04     | 1 byte   | minute                          |
-| 05     | 1 byte   | [Event type](#Event-type)       |
-| 06     | 1 byte   | [Event data](#Event-type)       |
+| 05     | 1 byte   | [Event type](#event-type)       |
+| 06     | 1 byte   | [Event data](#event-type)       |
 | 07     | 1 byte   | checksum                        |
 | 08     | 1 byte   | 0xFF - indicates end of message |
 
