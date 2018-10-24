@@ -222,17 +222,18 @@ It often happens that the same event is send as [e3](#e3) and as well as [e7](#e
 
 Examples of event types / event source
 
-| Event type | Event source |  Message                                           |
-|------------|--------------|----------------------------------------------------|
-| 0x05       | 0x1c         | Digital bus, tamper alarm                          |
-| 0x08       | 0x00         | ?? right after arming                              |
-| 0x09       | 0x00         | Switchboard, control panel, system armed           |
-| 0x41       | 0x1c         | Serial port, service mode started                  |
-| 0x42       | 0x1c         | Serial port, service mode ended                    |
-| 0x44       | 0x1b         | Phone line, message send to number 1               |
-| 0x46       | 0x1b         | Phone line, message send to number 2               |
-| 0x48       | 0x1b         | Phone line, message send to number 3               |
-| 0x50       | 0x00         | Switchboard, control panel, all tamper sensors OK  |
+| Event type |  Message                                           |
+|------------|----------------------------------------------------|
+| 0x05       | Tamper alarm                                       |
+| 0x08       | ?? right after arming                              |
+| 0x09       | system armed                                       |
+| 0x0e       | Exited programing mode ?                           |
+| 0x41       | service mode started                               |
+| 0x42       | service mode ended                                 |
+| 0x44       | message send to number 1                           |
+| 0x46       | message send to number 2                           |
+| 0x48       | message send to number 3                           |
+| 0x50       | all tamper sensors OK                              |
 
 #### Event source:
 
@@ -248,13 +249,23 @@ Examples of event types / event source
 
 # e4
 
+TBD
+
 # e5
+
+TBD
 
 # e6
 
+TBD
+
 # e7
 
+TBD
+
 # e8
+
+TBD
 
 # e9
 
@@ -311,5 +322,59 @@ are they will match the internal event types)
 
 # ec
 
+these events are used by the GSM communicator to dump / set it's configuration. 
+If you are in service mode you may send these messages (need to contain valid checksum and trailing 0xFF)
+and talk to the GSM communicator.
 
-TBD
+
+| offset | size     | description                     |        
+|--------|----------|---------------------------------|
+| 00     | 1 byte   | ec - GSM configuration/text     |
+| 01     | 1 byte   | GSM message type ?              |
+| 02     | 1 byte   | settings/message ID ?           |
+| 03     | variable | variable payload                |
+| -2     | 1 byte   | checksum                        |
+| -1     | 1 byte   | 0xFF - indicates end of message |
+
+
+GSM message type:
+
+seen ID's
+
+|  id  |  description                                                           |
+|------|------------------------------------------------------------------------|
+| 0x00 | terminates the list of GSM configuration (ec 00 00 12 ff)              |
+| 0x01 | configuration containing zero terminated strings (e.g. phone numbers)  |
+| 0x02 | seen when dumping GSM config (single value)                            |
+| 0x03 | binary ? configuration for 40 checkboxes ?                             |
+| 0x2X | configurable texts starting from ID X*100                              |
+| 0x40 | used to request configuration dumps                                    |
+
+Format of the 0x2X text message type
+
+| offset | size     | description                       |        
+|--------|----------|-----------------------------------|
+| 00     | 1 byte   | ec - GSM message                  |
+| 01     | 4 bits   | 0x2 - GSM text                    |
+| 01     | 4 bits   | base ID                           |
+| 02     | 1 byte   | message ID (+ base ID * 100)      |
+| 03     | 3 bytes  | string lenght                     |
+|        |          |                                   |
+| X      | 3 bytes  | Character (e.g. 20 00 00 = space) |
+|        |          |                                   |
+| -5     | 1 byte   | 0x00                              |
+| -4     | 1 byte   | 0x00                              |
+| -2     | 1 byte   | checksum                          |
+| -1     | 1 byte   | 0xFF - indicates end of message   |
+
+
+Known commands you may send to GSM communicatior:
+
+(you have to be in programming mode)
+
+|  command         |  description                                   |
+|------------------|------------------------------------------------|
+|  ec 40 05 19 ff  | Dump customizable texts from GSM communicator  |
+|  ec 40 07 36 ff  | Dump configuration of the GSM communicator     |
+
+
