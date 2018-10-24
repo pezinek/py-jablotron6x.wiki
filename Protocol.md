@@ -214,7 +214,7 @@ It often happens that the same event is send as [e3](#e3) and as well as [e7](#e
 | 03     | 1 byte   | hour (BCD encoded)              |
 | 04     | 1 byte   | minute (BCD encoded)            |
 | 05     | 1 byte   | [Event type](#event-type)       |
-| 06     | 1 byte   | [Event source](#event-type)     |
+| 06     | 1 byte   | [Event source](#event-source)   |
 | 07     | 1 byte   | checksum                        |
 | 08     | 1 byte   | 0xFF - indicates end of message |
 
@@ -234,7 +234,15 @@ Examples of event types / event source
 | 0x48       | 0x1b         | Phone line, message send to number 3               |
 | 0x50       | 0x00         | Switchboard, control panel, all tamper sensors OK  |
 
+#### Event source:
 
+|  code  |  Event source                                      |
+|--------|----------------------------------------------------|
+|  0x00  | Switchboard, control pane                          |
+|  0x1c  | Digital bus / Serial Port                          |
+|  0x1b  | Phone line                                         |
+|  0x21  | Wired sensor 1                                     |
+|  0x22  | Wired sensor 2                                     |
 
 
 
@@ -255,13 +263,16 @@ these events are seen when in service mode and testing sensors.
 | offset | size     | description                     |        
 |--------|----------|---------------------------------|
 | 00     | 1 byte   | e9 - service event ?            |
-| 01     | 1 byte   | Event                           |
-| 02     | 1 byte   | Source                          |
+| 01     | 1 byte   | Event type                      |
+| 02     | 1 byte   | [Event source](#event-source)   |
 | 03     | 1 byte   | RF signal ? (all zeros for me)  |
 | 04     | 1 byte   | checksum                        |
 | 05     | 1 byte   | 0xFF - indicates end of message |
 
 Event type
+
+(these are in fact the codes being send to PCO, so chances
+are they will match the internal event types)
 
 | code   |  Event                                     |
 |--------|--------------------------------------------|
@@ -296,13 +307,6 @@ Event type
 |  0x1D  | internal communication failure             |
 |  0x1E  | internal communication recovery            |
 |  0x1F  | test transmission                          |
-
-Event source:
-
-|  code  |  source                 |
-|--------|-------------------------|
-|  0x21  | Wired input 1           |
-|  0x22  | Wired input 2           |
 
 
 # ec
