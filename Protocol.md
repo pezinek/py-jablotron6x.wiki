@@ -29,7 +29,7 @@ List of known record types
 |------------------------|-----------------------------------------|
 | [80](#80) - 8f         | key pressed                             |
 | [a0](#a0) - af         | Audio/Beeps                             |
-| [b0](#b0) - bf         | some mode indication or something       |
+| [b0](#b0) - bf         | Internal commands                       |
 | [e0](#e0) - e2         | General status (send periodically)      |
 | [e3](#e3)              | Service event                           |
 | [e4](#e4)              | User event                              |
@@ -99,23 +99,38 @@ there are following types of audio beeps spotted so far:
 
 # b0
 
-Not really sure what this is, probably some mode indication or something like that
+b0 - bf seems to be internal commands that various periferials
+use to request data from other periferials. You may send these 
+codes without the trailing 0xff to dispatch the request yourself.
+
 
 | offset | size     | description                     |        
 |--------|----------|---------------------------------|
-| 00     | 1 byte   | [Mode](#mode) ?                 |
+| 00     | 1 byte   | [Comman](#command)              |
 | 01     | 1 byte   | 0xFF - indicates end of message |
 
-#### Mode
+#### Command
 
-b-modes seen so far:
+commands seen so far:
 
-| Mode  |   Description                                |
-|-------|----------------------------------------------|
-| 0xb4  | ??? - seen at many ocasions (disarmed ?)     |
-| 0xb7  | ??? - seen when switching to service mode    |
-| 0xb8  | ??? - seen when switching to user mode       |
-| 0xba  | ??? - send before periodic event e7          |
+| Mode  |   Description                                                                              |
+|-------|--------------------------------------------------------------------------------------------|
+| 0xb1  | responds with [e3](#e3) and [e7](#e7) events [4d 1b](#event-type)                          |
+| 0xb2  | responds with [e3](#e3) and [e7](#e7) ... [05 b1](#event-type) and fires tamper alarm :-(  |
+| 0xb3  | responds with [e3](#e3) and [e7](#e7) [16 b1](#event-type)                                 |
+| 0xb4  | ??? - end of response / confirmation ?                                                     |
+| 0xb5  | list of [e4](#e4) events from switch board                                                 |
+| 0xb6  | ??? - (does nothing when send)                                                             |
+| 0xb7  | ??? - seen when switching to service mode (does nothing when send)                         |
+| 0xb8  | ??? - seen when switching to user mode (does nothing when send)                            |
+| 0xb9  | responds with [e8 10](#e8)                                                                 |
+| 0xba  | responds with [e7](#e7) event [48 1b](#event-type)                                         |
+| 0xbb  | responds with e3 and e7 .. [53 1b](#event-type)                                            |
+| 0xbc  | responds with e3 and e7 .. [54 1b](#event-type)                                            |
+| 0xbd  | ??? - (does nothing when send)                                                             |
+| 0xbe  | ??? - (does nothing when send)                                                             |
+| 0xbf  | responds with [e4 17 04 19 56 46 1b 5f ff](#e4)                                            |
+
 
 
 # e0
@@ -182,7 +197,7 @@ Examples of e0 messages:
 | e0 41 11 59 75 00 76 ff | fully armed A + B                                                |
 | e1 51 21 59 75 00 37 ff | delayed leave                                                    |
 | e2 51 21 59 75 00 26 ff | delay is about to expire                                         |
-
+| e2 44 05 14 75 02 1f ff | tamper alarm, digital bus ;-)                                    |
 
 
 # e3
