@@ -16,7 +16,7 @@ This is an attempt to reverse engineer the protocol that is used by the Jablotro
 |--------|----------|---------------------------------|
 | 00     | 1 byte   | [Record type](#record-types)    |
 | ..     | variable | payload                         |
-| -2     | 1 byte   | some kind of checksum           |
+| -2     | 1 byte   | some kind of checksu            |
 | -1     | 1 byte   | 0xFF - indicates end of message |
 
 
@@ -41,6 +41,38 @@ List of known record types
 | [ec](#ec)              | Settings from GSM communicator          |
 
 # 80
+
+record types 80 are being send by the switchboard to echo the pressed keys, as well these codes could be send
+over serial line to switchboard to emulate the key presses (in the input mode the 0xFF terminator is omitted)
+
+| offset | size     | description                     |        
+|--------|----------|---------------------------------|
+| 00     | 1 byte   | [Key being pressed](#key)       |
+| 01     | 1 byte   | 0xFF - indicates end of message |
+
+#### Key
+
+this is the mapping of the keypad keys to their serial codes, special keys
+like with the pictograms are emulated as e.g. F1, F2 ... etc. (see the manual)
+The serial codes 0x8A - 0x8D do get accepted by the switchboard and are confirmed
+by beeps but do not do anything.
+
+| Code | Key |
+|------|-----|
+| 0x80 |  0  |
+| 0x81 |  1  |
+| 0x82 |  2  |
+| 0x83 |  3  |
+| 0x84 |  4  |
+| 0x85 |  5  |
+| 0x86 |  6  |
+| 0x87 |  7  |
+| 0x88 |  8  |
+| 0x89 |  9  |
+| 0x8E |  N  |
+| 0x8F |  F  |
+
+
 
 # a0
 
@@ -114,10 +146,10 @@ It often happens that the same event is send as [e3](#e3) and as well as [e7](#e
 | offset | size     | description                     |        
 |--------|----------|---------------------------------|
 | 00     | 1 byte   | e3 - service event              |
-| 01     | 1 byte   | day                             |
-| 02     | 1 byte   | month                           |
-| 03     | 1 byte   | hour                            |
-| 04     | 1 byte   | minute                          |
+| 01     | 1 byte   | day (BCD encoded)               |
+| 02     | 1 byte   | month (BCD encoded)             |
+| 03     | 1 byte   | hour (BCD encoded)              |
+| 04     | 1 byte   | minute (BCD encoded)            |
 | 05     | 1 byte   | [Event type](#event-type)       |
 | 06     | 1 byte   | [Event data](#event-type)       |
 | 07     | 1 byte   | checksum                        |
@@ -129,13 +161,13 @@ Examples of event types / event data
 
 | Event type | Event data |  Message                                           |
 |------------|------------|----------------------------------------------------|
-| 09         | 00         | Switchboard, controll panel, system armed          |
-| 41         | 1c         | Serial port, service mode started                  |
-| 42         | 1c         | Serial port, service mode ended                    |
-| 44         | 1b         | Phone line, message send to number 1               |
-| 46         | 1b         | Phone line, message send to number 2               |
-| 48         | 1b         | Phone line, message send to number 3               |
-| 50         | 00         | Switchboard, controll panel, all tamper sensors OK |
+| 0x09       | 0x00       | Switchboard, control panel, system armed           |
+| 0x41       | 0x1c       | Serial port, service mode started                  |
+| 0x42       | 0x1c       | Serial port, service mode ended                    |
+| 0x44       | 0x1b       | Phone line, message send to number 1               |
+| 0x46       | 0x1b       | Phone line, message send to number 2               |
+| 0x48       | 0x1b       | Phone line, message send to number 3               |
+| 0x50       | 0x00       | Switchboard, control panel, all tamper sensors OK  |
 
 
 
