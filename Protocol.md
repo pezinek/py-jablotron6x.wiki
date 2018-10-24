@@ -225,9 +225,9 @@ Examples of event types / event source
 | Event type |  Message                                           |
 |------------|----------------------------------------------------|
 | 0x05       | Tamper alarm                                       |
-| 0x08       | ?? right after arming                              |
-| 0x09       | system armed                                       |
-| 0x0e       | Exited programing mode ?                           |
+| 0x08       | system armed                                       |
+| 0x09       | system disarmed                                    |
+| 0x0e       | Exited programming mode ?                          |
 | 0x41       | service mode started                               |
 | 0x42       | service mode ended                                 |
 | 0x44       | message send to number 1                           |
