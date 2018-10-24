@@ -250,6 +250,61 @@ Examples of event types / event source
 
 # e9
 
+these events are seen when in service mode and testing sensors.
+
+| offset | size     | description                     |        
+|--------|----------|---------------------------------|
+| 00     | 1 byte   | e9 - service event ?            |
+| 01     | 1 byte   | Event                           |
+| 02     | 1 byte   | Source                          |
+| 03     | 1 byte   | RF signal ? (all zeros for me)  |
+| 04     | 1 byte   | checksum                        |
+| 05     | 1 byte   | 0xFF - indicates end of message |
+
+Event type
+
+| code   |  Event                                     |
+|--------|--------------------------------------------|
+|  0x01  | alarm in immediate zone                    |
+|  0x02  | alarm in delayed zone                      |
+|  0x03  | fire alarm                                 |
+|  0x04  | silent alarm                               |
+|  0x05  | alarm - num attempts exceeded              |
+|  0x06  | alarm after power on                       |
+|  0x07  | tamper alarm                               |
+|  0x08  | tamper recovered                           |
+|  0x09  | alarm timed out                            |
+|  0x0A  | alarm canceled by user                     |
+|  0x0B  | armed                                      |
+|  0x0C  | disarmed                                   |
+|  0x0D  | armed partially (home)                     |
+|  0x0E  | armed without code                         |
+|  0x0F  | external communication failure             |
+|  0x10  | external communication recovered           |
+|  0x11  | malfunction                                |
+|  0x12  | malfunction recovered                      |
+|  0x13  | AC disconnected for longer than 30 min     |
+|  0x14  | AC disconnected                            |
+|  0x15  | AC recovered                               |
+|  0x16  | Battery depleted                           |
+|  0x17  | Battery OK                                 |
+|  0x18  | Service mode started                       |
+|  0x19  | Service mode ended                         |
+|  0x1A  | Remote access started                      |
+|  0x1B  | Remote access ended                        |
+|  0x1C  | VF receiver jamming                        |
+|  0x1D  | internal communication failure             |
+|  0x1E  | internal communication recovery            |
+|  0x1F  | test transmission                          |
+
+Event source:
+
+|  code  |  source                 |
+|--------|-------------------------|
+|  0x21  | Wired input 1           |
+|  0x22  | Wired input 2           |
+
+
 # ec
 
 
