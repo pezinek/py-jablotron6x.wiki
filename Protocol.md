@@ -169,7 +169,7 @@ Led status:
 | 0x01  | Power                  |
 | 0x02  | Alarm                  |
 | 0x04  | Tamper                 |
-| 0x08  | Malfunction ?          |
+| 0x07  | Malfunction            |
 | 0x10  | Battery ?              |
 | 0x20  | Armed                  |
 | 0x40  | Wireless communication |
@@ -197,8 +197,10 @@ Display:
 | 0x10  | 16                      |
 | 0x11  | A                       |
 | 0x13  | C                       |
+| 0x14  | d                       |
 | 0x17  | U                       |
 | 0x1a  | P                       |
+| 0x1c  | L                       |
 | 0x1d  | J                       |
 | 0x21  | c1                      |
 | 0x22  | c2                      |
