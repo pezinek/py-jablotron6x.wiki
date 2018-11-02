@@ -164,10 +164,16 @@ Mode:
 
 Led status:
 
-| Value | Activates LED   |
-|-------|-----------------|
-| 0x01  | Power LED       |
-| 0x02  | Alarm LED       |
+| Value | Activates LED          |
+|-------|------------------------|
+| 0x01  | Power                  |
+| 0x02  | Alarm                  |
+| 0x04  | Tamper                 |
+| 0x08  | Malfunction ?          |
+| 0x10  | Battery ?              |
+| 0x20  | Armed                  |
+| 0x40  | Wireless communication |
+| 0x80  | ???                    |
 
 Display:
 
@@ -190,6 +196,7 @@ Display:
 | 0x0F  | 15                      |
 | 0x10  | 16                      |
 | 0x11  | A                       |
+| 0x13  | C                       |
 | 0x17  | U                       |
 | 0x1a  | P                       |
 | 0x1d  | J                       |
