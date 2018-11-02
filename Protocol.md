@@ -148,7 +148,7 @@ to expire with e2 events. Once fully armed they go back to e0.
 | 01     | 1 byte   | mode                            |
 | 02     | 1 byte   | binary status of leds ???       |
 | 03     | 1 byte   | content of display ???          |
-| 04     | 1 byte   | strength of GSM signal ???      |
+| 04     | 1 byte   | strength of GSM signal/battery??|
 | 05     | 1 byte   | always zero in my case          |
 | 06     | 1 byte   | checksum                        |
 | 07     | 1 byte   | 0xFF - indicates end of message |
