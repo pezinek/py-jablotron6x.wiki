@@ -39,6 +39,8 @@ List of known record types
 | [e8](#e8)              | Some different event                    |
 | [e9](#e9)              | Sensor seen motion in service mode      |
 | [ec](#ec)              | Settings from GSM communicator          |
+| [fe](#fe)              | ???                                     |
+
 
 # 80
 
@@ -440,3 +442,6 @@ Known commands you may send to GSM communicatior:
 |  ec 40 07 36 ff  | Dump configuration of the GSM communicator     |
 
 
+# fe
+
+unknown, seen when exiting user mode in format ```fe ff```
