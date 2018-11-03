@@ -155,12 +155,17 @@ to expire with e2 events. Once fully armed they go back to e0.
 
 Mode:
 
-| Value | Mode         |
-|-------|--------------|
-| 0x00  | service mode |
-| 0x20  | user mode    |
-| 0x40  | disarmed     |
-| 0x70  | armed B ?    |
+| Value | Mode          |
+|-------|---------------|
+| 0x00  | service mode  |
+| 0x20  | user mode     |
+| 0x40  | disarmed      |
+| 0x71  | zone A arming |
+| 0x73  | zone B arming |
+| 0x61  | zone A armed  |
+| 0x63  | zone B armed  |
+| 0x41  | armed         |
+| 0x51  | arming        |
 
 Led status:
 
@@ -170,8 +175,8 @@ Led status:
 | 0x02  | Alarm                  |
 | 0x04  | Tamper                 |
 | 0x07  | Malfunction            |
-| 0x10  | Battery ?              |
-| 0x20  | Armed                  |
+| 0x10  | Lock LED ON            |
+| 0x20  | Lock LED Blinking      |
 | 0x40  | Wireless communication |
 | 0x80  | ???                    |
 
@@ -196,6 +201,7 @@ Display:
 | 0x0F  | 15                      |
 | 0x10  | 16                      |
 | 0x11  | A                       |
+| 0x12  | b ?                     |
 | 0x13  | C                       |
 | 0x14  | d                       |
 | 0x17  | U                       |
@@ -212,7 +218,12 @@ Display:
 | 0x28  | c8                      |
 | 0x59  | Empty display           |
 | 0x5b  | symbol "-"              |
+| 0x5e  | '| '                    |
 | 0x5f  | two vertical bars       |
+| 0x??  | H                       |
+| 0x??  | F                       |
+| 0x??  | E                       |
+
 
 Examples of e0 messages:
 
@@ -236,7 +247,17 @@ Examples of e0 messages:
 | e1 51 21 59 75 00 37 ff | delayed leave                                                    |
 | e2 51 21 59 75 00 26 ff | delay is about to expire                                         |
 | e2 44 05 14 75 02 1f ff | tamper alarm, digital bus ;-)                                    |
-
+| e0 71 21 5e 76 00 03 ff | arming sector A (lock LED is blinking)                           |
+| e0 61 21 5e 75 00 3e ff | armed sector A (lock LED is continuously on ?)                   |
+| e0 61 11 5e 7f 00 10 ff | armed sector A (lock LED is continuously on)                     |
+| e0 73 21 5f 75 00 2d ff | arming sector B (lock LED is blinking)                           |
+| e0 63 21 5f 75 00 6e ff | sector B armed (lock LED is continuously on ?)                   |
+| e0 63 11 5f 75 00 02 ff | sector B armed (lock LED is continuously on)                     |
+| e0 51 21 59 76 00 27 ff | sector A armed + arming sector B (lock is blinking + slow beeps) |
+| e1 51 21 59 74 00 1d ff | sector A armed + arming sector B (lock is blinking + slow beeps) |
+| e2 51 21 59 75 00 26 ff | sector A armed + arming sector B (lock is blinking + fast beeps) |
+| e0 41 21 59 75 00 1a ff | both sectors armed (lock led is continuously on, no beeps ?)     |
+| e0 41 11 59 75 00 76 ff | both sectors armed (lock led is continuously on, no beeps)       |
 
 # e3
 
