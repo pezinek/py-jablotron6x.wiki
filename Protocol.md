@@ -217,10 +217,10 @@ Display:
 | 0x26  | c6                      |
 | 0x27  | c7                      |
 | 0x28  | c8                      |
-| 0x59  | Empty display           |
+| 0x59  | Empty display or ',,'   |
 | 0x5b  | symbol "-"              |
-| 0x5e  | '| '                    |
-| 0x5f  | two vertical bars       |
+| 0x5e  | ', '                    |
+| 0x5f  | ' ,'                    |
 | 0x??  | H                       |
 | 0x??  | F                       |
 | 0x??  | E                       |
@@ -240,7 +240,6 @@ Examples of e0 messages:
 | e0 00 01 1a 75 00 57 ff | service mode                                                     |
 | e0 00 03 02 75 00 11 ff | service mode, sensor 2 seen motion                               |
 | e0 00 01 1a 7f 00 15 ff | service mode, happens sometimes                                  |
-| e0 73 21 5f 76 00 53 ff | arming B mode (display shows 2 vertical bars)                    |
 | e0 73 21 5f 75 00 2d ff | arming B mode                                                    |
 | e0 73 21 5f 72 00 58 ff | arming B mode                                                    |
 | e0 73 21 5f 75 00 2d ff | arming B mode                                                    |
