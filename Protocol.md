@@ -166,6 +166,7 @@ Mode:
 | 0x63  | zone B armed  |
 | 0x41  | armed         |
 | 0x51  | arming        |
+| 0x44  | tamper alarm  |
 
 Led status:
 
