@@ -162,10 +162,12 @@ Mode:
 | 0x40  | 0100 0000      | disarmed      |
 | 0x41  | 0100 0001      | armed         |
 | 0x44  | 0100 0100      | tamper alarm  |
+| 0x45  | 0100 0101      | alarm triggrd |
+| 0x49  | 0100 1001      | entry delay   |
 | 0x51  | 0101 0001      | arming        |
 | 0x61  | 0110 0001      | zone A armed  |
 | 0x63  | 0110 0011      | zone B armed  |
-| 0x69  | 0110 1001      | entry delay   |
+| 0x69  | 0110 1001      | entry delay B |
 | 0x71  | 0111 0001      | zone A arming |
 | 0x73  | 0111 0011      | zone B arming |
 
@@ -221,6 +223,7 @@ Display:
 | 0x26  | c6                      |
 | 0x27  | c7                      |
 | 0x28  | c8                      |
+| 0x41  | number 1 (alarm LED blinking)  |
 | 0x59  | Empty display or ',,'   |
 | 0x5b  | symbol "-"              |
 | 0x5e  | ', '                    |
