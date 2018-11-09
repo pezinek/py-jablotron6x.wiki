@@ -30,6 +30,8 @@ List of known record types
 | [80](#80) - 8f         | key pressed                             |
 | [a0](#a0) - af         | Audio/Beeps                             |
 | [b0](#b0) - bf         | Internal commands                       |
+| [c0](#c0) - c1         | ???                                     |
+| [de](#de)              | ???                                     |
 | [e0](#e0) - e2         | General status (send periodically)      |
 | [e3](#e3)              | Service event                           |
 | [e4](#e4)              | User event                              |
@@ -134,6 +136,15 @@ commands seen so far:
 | 0xbe  | ??? - (does nothing when send)                                                             |
 | 0xbf  | responds with [e4 17 04 19 56 46 1b 5f ff](#e4)                                            |
 
+# c0
+# c1
+
+There is a routine for handling c0 and c1 in the comlink software however the meaning of these codes
+is still unknown.
+
+# de
+
+The 0xde events are having special case in the comlink software to be ignored. Not sure what they are supposed to do.
 
 
 # e0
