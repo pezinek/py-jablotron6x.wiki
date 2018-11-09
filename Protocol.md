@@ -140,7 +140,8 @@ commands seen so far:
 
 Record type e0 is general status, it is send periodically every second or so by the alarm.
 When the arming is delayed the e0 events get replaced by e1 events and when the delay is about
-to expire with e2 events. Once fully armed they go back to e0.
+to expire with e2 events. Once fully armed they go back to e0. 
+e2 is as well used all the time during the entry dealay.
 
 | offset | size     | description                     |        
 |--------|----------|---------------------------------|
@@ -149,7 +150,7 @@ to expire with e2 events. Once fully armed they go back to e0.
 | 02     | 1 byte   | binary status of leds ???       |
 | 03     | 1 byte   | content of display ???          |
 | 04     | 1 byte   | strength of GSM signal/battery??|
-| 05     | 1 byte   | always zero in my case          |
+| 05     | 1 byte   | zero one or two                 |
 | 06     | 1 byte   | checksum                        |
 | 07     | 1 byte   | 0xFF - indicates end of message |
 
@@ -233,6 +234,14 @@ Display:
 | 0x??  | E                       |
 
 
+Zero one or two:
+
+this field is most of the time zero, however it's nonzero in these cases:
+
+| Value |  When seen                                                  |
+| 0x01  | When armed and delayed PIR sensor was triggered             |
+| 0x02  | When time for delayed entry expired and alarm was triggered |
+
 Examples of e0 messages:
 
 | message                 | description                                                      |
@@ -265,6 +274,10 @@ Examples of e0 messages:
 | e2 51 21 59 75 00 26 ff | sector A armed + arming sector B (lock is blinking + fast beeps) |
 | e0 41 21 59 75 00 1a ff | both sectors armed (lock led is continuously on, no beeps ?)     |
 | e0 41 11 59 75 00 76 ff | both sectors armed (lock led is continuously on, no beeps)       |
+| e2 49 11 59 75 01 3f ff | armed, delayed PIR sensor triggered, entry delay started         |
+| e2 45 31 59 75 02 37 ff | armed, entry delay expired, alarm triggered                      |
+| e0 45 13 01 75 02 70 ff | alarm triggered, sirene on, key pressed on keypad                |
+| e0 40 03 41 76 00 05 ff | alarm successfully disabled, alarm LED blinking, Display: "1"    |
 
 # e3
 
@@ -366,6 +379,7 @@ e8 0d 22 ff - when setting time
 e8 0e 4b ff - when disarming section B
 e8 0e 4b ff - when armed + delay
 e8 0e 4b ff - when switched to service mode
+e8 0e 4b ff - when alarm was deactivated by entering master code
 ```
 
 # e9
