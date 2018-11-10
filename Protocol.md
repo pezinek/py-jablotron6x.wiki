@@ -40,6 +40,8 @@ List of known record types
 | [e7](#e7)              | Some other event (send periodically)    |
 | [e8](#e8)              | Some different event                    |
 | [e9](#e9)              | Sensor seen motion in service mode      |
+| [ea](#ea)              | ???                                     |
+| [eb](#eb)              | ???                                     |
 | [ec](#ec)              | Settings from GSM communicator          |
 | [fe](#fe)              | ???                                     |
 
@@ -445,6 +447,11 @@ are they will match the internal event types)
 |  0x1E  | internal communication recovery            |
 |  0x1F  | test transmission                          |
 
+# ea
+# eb
+
+0xea and 0xeb messages have been never seen by me, but the comlink sofware loads them "similarly" as
+[0xe8](#e8) and [0xec](#ec)
 
 # ec
 
