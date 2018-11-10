@@ -451,7 +451,8 @@ are they will match the internal event types)
 # eb
 
 0xea and 0xeb messages have been never seen by me, but the comlink sofware loads them "similarly" as
-[0xe8](#e8) and [0xec](#ec)
+[0xe8](#e8) and [0xec](#ec). As well the handling routine for 0xea and 0xeb is the same so likely these
+would have same structure.
 
 # ec
 
