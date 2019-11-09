@@ -293,6 +293,10 @@ Examples of e0 messages:
 | e2 45 31 59 75 02 37 ff | armed, entry delay expired, alarm triggered                      |
 | e0 45 13 01 75 02 70 ff | alarm triggered, sirene on, key pressed on keypad                |
 | e0 40 03 41 76 00 05 ff | alarm successfully disabled, alarm LED blinking, Display: "1"    |
+| e2 44 03 13 76 00 13 ff | silent alarm on                                                  |
+| e2 44 03 13 75 00 6d ff | silent alarm on                                                  |
+| e2 44 03 13 74 00 47 ff | silent alarm on                                                  |
+| e0 40 03 53 75 00 7d ff | silent alarm deactivated, alarm LED blinking, Display: " C"      |
 
 # e3
 
