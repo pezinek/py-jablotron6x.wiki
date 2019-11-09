@@ -128,7 +128,7 @@ commands seen so far:
 | 0xb4  | ??? - end of response / confirmation ?                                                     |
 | 0xb5  | list of [e4](#e4) events from switch board                                                 |
 | 0xb6  | ??? - (does nothing when send)                                                             |
-| 0xb7  | ??? - seen when switching to service mode (does nothing when send)                         |
+| 0xb7  | ??? - seen when switching to service mode or when silent alarm (does nothing when send)    |
 | 0xb8  | ??? - seen when switching to user mode (does nothing when send)                            |
 | 0xb9  | responds with [e8 10](#e8)                                                                 |
 | 0xba  | responds with [e7](#e7) event [48 1b](#event-type) (last message in the log ?)             |
