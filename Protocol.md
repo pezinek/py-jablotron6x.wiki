@@ -128,7 +128,8 @@ commands seen so far:
 | 0xb4  | ??? - end of response / confirmation ?                                                     |
 | 0xb5  | list of [e4](#e4) events from switch board                                                 |
 | 0xb6  | ??? - (does nothing when send)                                                             |
-| 0xb7  | ??? - seen when switching to service mode or when silent alarm (does nothing when send)    |
+| 0xb7  | ??? - seen when switching to service mode, silent alarm fired or disarmed                  |
+|       | (does nothing when send)                                                                   |
 | 0xb8  | ??? - seen when switching to user mode (does nothing when send)                            |
 | 0xb9  | responds with [e8 10](#e8)                                                                 |
 | 0xba  | responds with [e7](#e7) event [48 1b](#event-type) (last message in the log ?)             |
@@ -315,6 +316,7 @@ Examples of event types / event source
 
 | Event type |  Message                                           |
 |------------|----------------------------------------------------|
+| 0x04       | Silent alarm ?                                     |
 | 0x05       | Tamper alarm                                       |
 | 0x08       | system armed                                       |
 | 0x09       | system disarmed                                    |
@@ -342,7 +344,7 @@ Examples of event types / event source
 |  0x1b  | Phone line                                         |
 |  0x21  | Wired sensor 1                                     |
 |  0x22  | Wired sensor 2                                     |
-
+|  0x7c  | Serial Port (was silent alarm)                     |
 
 
 # e4
@@ -393,6 +395,7 @@ e8 0e 4b ff - when disarming section B
 e8 0e 4b ff - when armed + delay
 e8 0e 4b ff - when switched to service mode
 e8 0e 4b ff - when alarm was deactivated by entering master code
+e8 01 63 ff - when silent alarm fired via serial line while system was disarmed (F7 + CODE)
 ```
 
 # e9
