@@ -239,7 +239,7 @@ Display:
 | 0x27  | c7                      |
 | 0x28  | c8                      |
 | 0x41  | number 1 (alarm LED blinking)  |
-| 0x53  | ' C'                    |
+| 0x53  | ' C' (alarm LED blinking)      |
 | 0x59  | Empty display or ',,'   |
 | 0x5b  | symbol "-"              |
 | 0x5e  | ', '                    |
