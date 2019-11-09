@@ -155,11 +155,11 @@ The 0xde events are having special case in the comlink software to be ignored. N
 Record type e0 is general status, it is send periodically every second or so by the alarm.
 When the arming is delayed the e0 events get replaced by e1 events and when the delay is about
 to expire with e2 events. Once fully armed they go back to e0. 
-e2 is as well used all the time during the entry dealay.
+e2 is as well used all the time during the entry dealay or when silent alarm is fired.
 
 | offset | size     | description                     |        
 |--------|----------|---------------------------------|
-| 00     | 1 byte   | e0 - general status             |
+| 00     | 1 byte   | e0/e1/e2 - general status       |
 | 01     | 1 byte   | mode                            |
 | 02     | 1 byte   | binary status of leds ???       |
 | 03     | 1 byte   | content of display ???          |
@@ -170,21 +170,21 @@ e2 is as well used all the time during the entry dealay.
 
 Mode:
 
-| Value | Value (binary) | Mode          |
-|-------|----------------|---------------|
-| 0x00  | 0000 0000      | service mode  |
-| 0x20  | 0010 0000      | user mode     |
-| 0x40  | 0100 0000      | disarmed      |
-| 0x41  | 0100 0001      | armed         |
-| 0x44  | 0100 0100      | tamper alarm  |
-| 0x45  | 0100 0101      | alarm triggrd |
-| 0x49  | 0100 1001      | entry delay   |
-| 0x51  | 0101 0001      | arming        |
-| 0x61  | 0110 0001      | zone A armed  |
-| 0x63  | 0110 0011      | zone B armed  |
-| 0x69  | 0110 1001      | entry delay B |
-| 0x71  | 0111 0001      | zone A arming |
-| 0x73  | 0111 0011      | zone B arming |
+| Value | Value (binary) | Mode                 |
+|-------|----------------|----------------------|
+| 0x00  | 0000 0000      | service mode         |
+| 0x20  | 0010 0000      | user mode            |
+| 0x40  | 0100 0000      | disarmed             |
+| 0x41  | 0100 0001      | armed                |
+| 0x44  | 0100 0100      | tamper/silent alarm  |
+| 0x45  | 0100 0101      | alarm triggrd        |
+| 0x49  | 0100 1001      | entry delay          |
+| 0x51  | 0101 0001      | arming               |
+| 0x61  | 0110 0001      | zone A armed         |
+| 0x63  | 0110 0011      | zone B armed         |
+| 0x69  | 0110 1001      | entry delay B        |
+| 0x71  | 0111 0001      | zone A arming        |
+| 0x73  | 0111 0011      | zone B arming        |
 
 
 
